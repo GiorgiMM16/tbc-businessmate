@@ -11,29 +11,23 @@ import FirebaseAuth
 internal import Combine
 
 
-class LogInPageViewModel: ObservableObject {
-    
-    // This will hold any error messages to show the user
+@MainActor
+final class LogInPageViewModel: ObservableObject {
     @Published var errorMessage: String = ""
+    @Published var isLoggedIn: Bool = false   // ✅ add
     
-    // The actual login function
     func loginUser(email: String, password: String) {
-        // 1. Basic validation
-        guard !email.isEmpty, !password.isEmpty else {
-            self.errorMessage = "გთხოვთ შეავსოთ ყველა ველი"
-            return
-        }
+        errorMessage = ""
         
-        // 2. The Firebase Call
-        Auth.auth().signIn(withEmail: email, password: password) { [weak self] authResult, error in
-            if let error = error {
-                // If Firebase throws an error (wrong password, etc.), we catch it here
-                self?.errorMessage = error.localizedDescription
-                return
+        Auth.auth().signIn(withEmail: email, password: password) { [weak self] result, error in
+            DispatchQueue.main.async {
+                if let error = error {
+                    self?.errorMessage = error.localizedDescription
+                    self?.isLoggedIn = false
+                } else {
+                    self?.isLoggedIn = true   // ✅ triggers navigation
+                }
             }
-            
-            // Success! The user is now logged in.
-            print("Successfully logged in user: \(authResult?.user.uid ?? "")")
         }
     }
 }

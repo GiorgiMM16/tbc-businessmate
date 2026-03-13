@@ -13,7 +13,6 @@
 		CBD6EB082F62D26C009B17FC /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = CBD6EB072F62D26C009B17FC /* FirebaseAnalytics */; };
 		CBD6EB0A2F62D26C009B17FC /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = CBD6EB092F62D26C009B17FC /* FirebaseAnalyticsCore */; };
 		CBD6EB0C2F62D26C009B17FC /* FirebaseAnalyticsIdentitySupport in Frameworks */ = {isa = PBXBuildFile; productRef = CBD6EB0B2F62D26C009B17FC /* FirebaseAnalyticsIdentitySupport */; };
-		CBD6EB0E2F62D26C009B17FC /* FirebaseAppCheck in Frameworks */ = {isa = PBXBuildFile; productRef = CBD6EB0D2F62D26C009B17FC /* FirebaseAppCheck */; };
 		CBD6EB102F62D26C009B17FC /* FirebaseAppDistribution-Beta in Frameworks */ = {isa = PBXBuildFile; productRef = CBD6EB0F2F62D26C009B17FC /* FirebaseAppDistribution-Beta */; };
 		CBD6EB122F62D26C009B17FC /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = CBD6EB112F62D26C009B17FC /* FirebaseAuth */; };
 		CBD6EB142F62D26C009B17FC /* FirebaseAuthCombine-Community in Frameworks */ = {isa = PBXBuildFile; productRef = CBD6EB132F62D26C009B17FC /* FirebaseAuthCombine-Community */; };
@@ -78,7 +77,6 @@
 				CBD6EB2A2F62D26C009B17FC /* FirebaseMessaging in Frameworks */,
 				CBD6EB262F62D26C009B17FC /* FirebaseInstallations in Frameworks */,
 				CBD6EB122F62D26C009B17FC /* FirebaseAuth in Frameworks */,
-				CBD6EB0E2F62D26C009B17FC /* FirebaseAppCheck in Frameworks */,
 				CBD6EB082F62D26C009B17FC /* FirebaseAnalytics in Frameworks */,
 				CBD6EB242F62D26C009B17FC /* FirebaseInAppMessaging-Beta in Frameworks */,
 				CBD6EB042F62D26C009B17FC /* FirebaseAI in Frameworks */,
@@ -137,7 +135,6 @@
 				CBD6EB072F62D26C009B17FC /* FirebaseAnalytics */,
 				CBD6EB092F62D26C009B17FC /* FirebaseAnalyticsCore */,
 				CBD6EB0B2F62D26C009B17FC /* FirebaseAnalyticsIdentitySupport */,
-				CBD6EB0D2F62D26C009B17FC /* FirebaseAppCheck */,
 				CBD6EB0F2F62D26C009B17FC /* FirebaseAppDistribution-Beta */,
 				CBD6EB112F62D26C009B17FC /* FirebaseAuth */,
 				CBD6EB132F62D26C009B17FC /* FirebaseAuthCombine-Community */,
@@ -475,11 +472,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = CBD6EB022F62D26C009B17FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
 			productName = FirebaseAnalyticsIdentitySupport;
-		};
-		CBD6EB0D2F62D26C009B17FC /* FirebaseAppCheck */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = CBD6EB022F62D26C009B17FC /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
-			productName = FirebaseAppCheck;
 		};
 		CBD6EB0F2F62D26C009B17FC /* FirebaseAppDistribution-Beta */ = {
 			isa = XCSwiftPackageProductDependency;

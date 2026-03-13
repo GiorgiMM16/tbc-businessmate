@@ -21,7 +21,7 @@ struct RegisterPageView: View {
     @State private var password: String = ""
     @State private var repeatPassword: String = ""
     @State private var name: String = ""
-    @State private var viewModel = RegisterPageViewModel()
+    @StateObject private var viewModel = RegisterPageViewModel()
     @State private var isAcceptedToTermsAndConditions: Bool = false
     
     
@@ -109,7 +109,7 @@ struct RegisterPageView: View {
                                 Image(systemName: "person")
                                     .foregroundStyle(.gray)
                                 
-                                SecureField("სახელი", text: $name)
+                                TextField("სახელი", text: $name)
                                     .font(.custom("Inter-Regular", size: 15))
                                     .textContentType(.password)
                                     .textInputAutocapitalization(.never)

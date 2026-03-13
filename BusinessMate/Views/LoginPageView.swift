@@ -1,10 +1,3 @@
-//
-//  SwiftUIView.swift
-//  BusinessMate
-//
-//  Created by Giorgi Michitashvili on 3/12/26.
-//
-
 import SwiftUI
 
 struct LoginPageView: View {
@@ -14,7 +7,6 @@ struct LoginPageView: View {
     @StateObject private var viewModel = LogInPageViewModel()
     
     var body: some View {
-        
         NavigationStack {
             ZStack{
                 LinearGradient(
@@ -37,7 +29,6 @@ struct LoginPageView: View {
                     Spacer()
                         .frame(height: 112)
                     
-                    
                     VStack {
                         Text("ავტორიზაცია")
                             .foregroundStyle(Color(hex: "03C6FF"))
@@ -52,13 +43,12 @@ struct LoginPageView: View {
                                 .font(.custom("Inter-Bold", size: 13))
                             Spacer()
                                 .frame(width: 240)
-                            
                         }
+                        
                         HStack {
                             HStack(spacing: 12) {
                                 Image(systemName: "envelope.fill")
                                     .foregroundStyle(.gray)
-                                
                                 
                                 TextField("ელ.ფოსტა", text: $emailAddress)
                                     .font(.custom("Inter-Regular", size: 15))
@@ -73,7 +63,6 @@ struct LoginPageView: View {
                                 RoundedRectangle(cornerRadius: 15, style: .continuous)
                                     .fill(Color(hex: "E0E0E0"))
                             )
-                            
                         }
                         
                         Spacer()
@@ -85,8 +74,8 @@ struct LoginPageView: View {
                                 .font(.custom("Inter-Bold", size: 13))
                             Spacer()
                                 .frame(width: 251)
-                            
                         }
+                        
                         HStack {
                             HStack(spacing: 12) {
                                 Image(systemName: "lock.fill")
@@ -106,8 +95,6 @@ struct LoginPageView: View {
                                 RoundedRectangle(cornerRadius: 15, style: .continuous)
                                     .fill(Color(hex: "E0E0E0"))
                             )
-                            
-                            
                         }
                         
                         Spacer()
@@ -115,10 +102,9 @@ struct LoginPageView: View {
                         
                         HStack{
                             NavigationLink(destination: RegisterPageView()) {
-                                Text("რეგისტრაცია") // "Register" in Georgian
+                                Text("რეგისტრაცია")
                                     .font(.custom("Inter-Bold", size: 13))
                                     .foregroundColor(Color(hex: "03C6FF"))
-                                
                             }
                             
                             Spacer()
@@ -128,7 +114,6 @@ struct LoginPageView: View {
                                 Text("პაროლის აღდგენა")
                                     .font(.custom("Inter-Bold", size: 13))
                                     .foregroundColor(Color(hex: "03C6FF"))
-                                
                             }
                         }
                         
@@ -160,25 +145,22 @@ struct LoginPageView: View {
                                 .font(.caption)
                                 .padding(.top, 8)
                         }
-                        
-                        
                     }
                     .frame(width: 352, height: 480)
                     .background(
                         RoundedRectangle(cornerRadius: 25)
                             .fill(.white)
-                        
                     )
                 }
-                
-                
-                
             }
+            // ✅ navigation trigger
+            .navigationDestination(isPresented: $viewModel.isLoggedIn) {
+                HomePageView()
+            }
+            
+            
         }
-        
-        
     }
-    
 }
 
 #Preview {
